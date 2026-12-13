@@ -21,12 +21,12 @@
   <!-- লগইন না থাকলে প্রথম পর্দা (স্বাগতম) আসার আগে পেছনের অ্যাপ এক ঝলকও দেখা যাবে না -->
   <script>try{var L=localStorage,a=false;for(var i=0;i<L.length;i++){var k=L.key(i);if(/^sb-.+-auth-token$/.test(k)){a=true}else if(k==='au_demo7_me'){var v=L.getItem(k);if(v&&v!=='null'&&v!=='""')a=true}}if(!a&&!sessionStorage.getItem('au_gate')&&!/^#(post|page|u|join|svc)-/.test(location.hash)){document.documentElement.classList.add('gate-pre');setTimeout(function(){document.documentElement.classList.remove('gate-pre')},8000)}}catch(e){}</script>
   <style>html.gate-pre body>*:not(#gate):not(#lc-splash){visibility:hidden!important}html.gate-pre body{overflow:hidden}</style>
-  <script type="module" crossorigin src="./assets/index-Bitsx3Xw.js"></script>
+  <script type="module" crossorigin src="./assets/index-_ABY6yma.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-wT8gjcqP.css">
 </head>
 <body>
 <noscript><a href="/bd/">বাংলাদেশের সব উপজেলার সেবা ডিরেক্টরি: থানা, ফায়ার সার্ভিস, ইউনিয়ন পরিষদের নম্বর</a></noscript>
-<!-- Locally: অ্যাপ খুললেই চলন্ত লোগো (প্রতি সেশনে একবার) = লোডিং। পরিচিতির পর পিনের ভেতরের রেখায় হার্ট-রেটের মতো দৌড় চলে, অ্যাপ তৈরি (`__lcGo`) না হওয়া পর্যন্ত; তারপর চলতি দৌড় শেষে পিন উপরের বারে উড়ে যায়। পুরো লোগোর পর বাকি সব সরে শুধু পিন মাঝখানে বড় হয়ে দৌড়ায়। সর্বনিম্ন ৪.২ সেকেন্ড, সর্বোচ্চ ৬.৫। চাপ দিলে সঙ্গে সঙ্গে বন্ধ। -->
+<!-- Locally: অ্যাপ খুললেই চলন্ত লোগো (দিনে একবার পুরোটা; বাকি সময় অ্যাপ তৈরি হলেই সরে, দেরি হলে শুধু পিনের লোডিং) = লোডিং। পরিচিতির পর পিনের ভেতরের রেখায় হার্ট-রেটের মতো দৌড় চলে, অ্যাপ তৈরি (`__lcGo`) না হওয়া পর্যন্ত; তারপর চলতি দৌড় শেষে পিন উপরের বারে উড়ে যায়। পুরো লোগোর পর বাকি সব সরে শুধু পিন মাঝখানে বড় হয়ে দৌড়ায়। সর্বনিম্ন ৪.২ সেকেন্ড, সর্বোচ্চ ৬.৫। চাপ দিলে সঙ্গে সঙ্গে বন্ধ। -->
 <div id="lc-splash" aria-hidden="true">
 <style>
 #lc-splash{--lcbg:#f6f8fb;--lcb:#2f74c9;position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(80% 55% at 50% 45%,#fff 0%,#f1f4f8 70%);-webkit-tap-highlight-color:transparent}
@@ -53,6 +53,7 @@
 #lc-splash .lc-rest{transition:opacity .45s ease}
 #lc-splash .lc-pg{transition:transform .75s cubic-bezier(.3,1.25,.5,1)}
 #lc-splash.lc-solo .lc-rest{opacity:0}
+#lc-splash.lc-quick svg{opacity:0;transition:opacity .25s ease}#lc-splash.lc-quick.lc-show svg{opacity:1}#lc-splash.lc-quick *{transition-duration:0s}#lc-splash.lc-quick svg,#lc-splash.lc-quick.lc-show svg{transition:opacity .25s ease}
 #lc-splash.lc-solo .lc-pg{transform:translate(1.5px,71px) scale(1.7)}
 #lc-splash .lc-hb{opacity:0;stroke-dasharray:.32 1.4;stroke-dashoffset:.32}
 #lc-splash.lc-beat .lc-hb{opacity:1;animation:lcRun 1.2s cubic-bezier(.45,0,.55,1) infinite}
@@ -95,6 +96,14 @@ var el=document.getElementById('lc-splash');if(!el)return;
 try{var st=JSON.parse(localStorage.getItem('au_settings')||'null'),tg=st&&st.tagline,en=localStorage.getItem('au_lang')==='"en"',tx=en?((tg&&tg.en)||'Neighbours near, help nearer'):(tg&&tg.bn),te=document.getElementById('lc-tag');if(te&&tx)te.textContent=tx;if(te&&en)te.setAttribute('font-family','Fredoka, system-ui, sans-serif')}catch(e){}
 try{if(/^#chat=/.test(location.hash)){el.parentNode.removeChild(el);return}if(sessionStorage.getItem('lc_spl')){el.parentNode.removeChild(el);return}sessionStorage.setItem('lc_spl','1')}catch(e){}
 var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+// পুরো লোগো দিনে একবার (ঢাকার দিন ধরে); বাকি সময় অপেক্ষা নয়: অ্যাপ তৈরি হলেই সরে, ০.৪ সে.-এর বেশি লাগলে শুধু পিনের লোডিং (১৩ ডিসে, মালিক)
+var QK=false;try{var dd=new Date(Date.now()+216e5).toISOString().slice(0,10);if(localStorage.getItem('lc_day')===dd)QK=true;else localStorage.setItem('lc_day',dd)}catch(e){}
+if(QK){el.classList.add('lc-quick','lc-solo','lc-beat');var qd=false,qs=setTimeout(function(){if(!qd)el.classList.add('lc-show')},400);
+ var qend=function(){if(qd)return;qd=true;clearTimeout(qs);el.style.transition='opacity .18s ease';el.style.opacity='0';el.style.pointerEvents='none';setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},220)};
+ window.__lcGo=qend;el.addEventListener('click',qend);setTimeout(qend,6500);
+ var nq=false;try{nq=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){}
+ if(nq)requestAnimationFrame(function(){requestAnimationFrame(function(){try{Capacitor.Plugins.SplashScreen.hide({fadeOutDuration:0})}catch(e){}})});
+ return}
 var done=false,GL='<path d="M26 58C17 47 6 37 6 24a20 20 0 0 1 40 0c0 13-11 23-20 34z" fill="#2f74c9"/><circle cx="26" cy="24" r="13" fill="#fff"/><path d="M16 24.5h4.5l2-4.5 3.2 9 2.6-7.5 1.6 3h5" fill="none" stroke="#2f74c9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="24.5" r="2.2" fill="#2f74c9"/><circle cx="35.5" cy="24.5" r="2.2" fill="#2f74c9"/><path d="M36.5 43.5V57h23V43.5" fill="#fff"/><path d="M33.5 45.5L48 33l14.5 12.5" fill="none" stroke="#2f74c9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 42v15h20V42M54.5 38.5V34.5h3v7" fill="none" stroke="#2f74c9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42.6" cy="47.6" r="2.1" fill="#2f74c9"/><path d="M39.6 55.4c.3-2.6 1.4-4 3-4s2.7 1.4 3 4z" fill="#2f74c9"/><circle cx="53.4" cy="47.6" r="2.1" fill="#2f74c9"/><path d="M50.4 55.4c.3-2.6 1.4-4 3-4s2.7 1.4 3 4z" fill="#2f74c9"/><circle cx="48" cy="46.4" r="2.6" fill="#2f74c9"/><path d="M44.2 55.6c.4-3.2 1.8-5 3.8-5s3.4 1.8 3.8 5z" fill="#2f74c9" stroke="#fff" stroke-width=".8"/>';
 function out(){el.style.transition='opacity .45s ease';el.style.opacity='0';el.style.pointerEvents='none';setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},520)}
 function finish(fast){
