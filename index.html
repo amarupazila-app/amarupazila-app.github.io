@@ -21,7 +21,7 @@
   <!-- লগইন না থাকলে প্রথম পর্দা (স্বাগতম) আসার আগে পেছনের অ্যাপ এক ঝলকও দেখা যাবে না -->
   <script>try{var L=localStorage,a=false;for(var i=0;i<L.length;i++){var k=L.key(i);if(/^sb-.+-auth-token$/.test(k)){a=true}else if(k==='au_demo7_me'){var v=L.getItem(k);if(v&&v!=='null'&&v!=='""')a=true}}if(!a&&!sessionStorage.getItem('au_gate')&&!/^#(post|page|u|join|svc)-/.test(location.hash)){document.documentElement.classList.add('gate-pre');setTimeout(function(){document.documentElement.classList.remove('gate-pre')},8000)}}catch(e){}</script>
   <style>html.gate-pre body>*:not(#gate):not(#lc-splash){visibility:hidden!important}html.gate-pre body{overflow:hidden}</style>
-  <script type="module" crossorigin src="./assets/index-DJVMwTQW.js"></script>
+  <script type="module" crossorigin src="./assets/index-NGvcfAOP.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BMcA2EBS.css">
 </head>
 <body>
@@ -121,8 +121,9 @@ function finish(fast){
  }catch(e){out()}
 }
 // লোডিং: পুরো লোগো (২.৪ সে.) → বাকি সব সরে শুধু পিন মাঝখানে → হার্ট-রেটের দৌড় যতক্ষণ অ্যাপ তৈরি নয় → তৈরি হলে চলতি দৌড় শেষে বের হয়।
+// ন্যূনতম ২.৪৫ সে. (১৩ ডিসে, মালিক: আগে ৪.২): পুরো লোগো দেখা শেষ হলেই, অ্যাপ তৈরি থাকলে বের হয়; না হলে আগের মতো পিনের দৌড়।
 // ফোনের অ্যাপে নেটিভ পর্দা সঙ্গে সঙ্গে সরে (একই রং), তাই অপেক্ষার পুরো সময় এই লোগোই লোডিং।
-var t0=Date.now(),ready=false,MIN=rm?700:4200,MAX=6500,beatAt=0,hb=el.querySelector('.lc-hb');
+var t0=Date.now(),ready=false,MIN=rm?700:2450,MAX=6500,beatAt=0,hb=el.querySelector('.lc-hb');
 function stopBeat(){el.classList.add('lc-end')}
 function tryEnd(){
  if(done||!ready||Date.now()-t0<MIN)return;
