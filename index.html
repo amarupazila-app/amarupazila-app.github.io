@@ -21,8 +21,8 @@
   <!-- লগইন না থাকলে প্রথম পর্দা (স্বাগতম) আসার আগে পেছনের অ্যাপ এক ঝলকও দেখা যাবে না -->
   <script>try{var L=localStorage,a=false;for(var i=0;i<L.length;i++){var k=L.key(i);if(/^sb-.+-auth-token$/.test(k)){a=true}else if(k==='au_demo7_me'){var v=L.getItem(k);if(v&&v!=='null'&&v!=='""')a=true}}if(!a&&!sessionStorage.getItem('au_gate')&&!/^#(post|page|u|join|svc)-/.test(location.hash)){document.documentElement.classList.add('gate-pre');setTimeout(function(){document.documentElement.classList.remove('gate-pre')},8000)}}catch(e){}</script>
   <style>html.gate-pre body>*:not(#gate):not(#lc-splash){visibility:hidden!important}html.gate-pre body{overflow:hidden}</style>
-  <script type="module" crossorigin src="./assets/index-xCdAleBj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Co9u2h2A.css">
+  <script type="module" crossorigin src="./assets/index-DRbvvDrv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJ80craf.css">
 </head>
 <body>
 <noscript><a href="/bd/">বাংলাদেশের সব উপজেলার সেবা ডিরেক্টরি: থানা, ফায়ার সার্ভিস, ইউনিয়ন পরিষদের নম্বর</a></noscript>
@@ -365,6 +365,11 @@ setTimeout(function(){if(el.parentNode){done=true;out()}},MAX+3000);
 
   <!-- উপজেলা সেবা ডিরেক্টরি (মেনু থেকে) -->
   <!-- লোকাল বাজার -->
+  <!-- বাস কোম্পানি হিসেবে চলার পাতা (সবসময় বাংলা) -->
+  <section class="view" id="v-busop" translate="no">
+    <div class="bar"><button class="back" data-back aria-label="ফিরে যান"><svg class="ic-line" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.4" d="M13 5.5L7 12l6 6.5"/><circle cx="12.6" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="16.3" cy="12" r="1.3" fill="currentColor" stroke="none" opacity=".6"/><circle cx="19.8" cy="12" r="1.15" fill="currentColor" stroke="none" opacity=".3"/></svg></button><b>বাস কোম্পানি</b></div>
+    <div id="busop" class="bus-sh"></div>
+  </section>
   <section class="view" id="v-delivery">
     <div class="bar"><button class="back" data-back aria-label="ফিরে যান"><svg class="ic-line" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.4" d="M13 5.5L7 12l6 6.5"/><circle cx="12.6" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="16.3" cy="12" r="1.3" fill="currentColor" stroke="none" opacity=".6"/><circle cx="19.8" cy="12" r="1.15" fill="currentColor" stroke="none" opacity=".3"/></svg></button><b>লোকাল বাজার</b></div>
     <div id="delivery"></div>
