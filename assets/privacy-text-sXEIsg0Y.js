@@ -51,7 +51,7 @@ const e={bn:`<h1>গোপনীয়তা নীতি ও ব্যবহা
 <p>এই অ্যাপ ১৩ বছরের কম বয়সীদের জন্য নয়।</p>
 
 <h2>যোগাযোগ</h2>
-<p>যেকোনো প্রশ্ন বা অভিযোগের জন্য ইমেইল করুন: <a href="mailto:amarupazila-help@googlegroups.com"><b>amarupazila-help@googlegroups.com</b></a></p>`,en:`<h1>Privacy Policy &amp; Terms of Use</h1>
+<p>যেকোনো প্রশ্ন বা অভিযোগের জন্য ইমেইল করুন: <a href="mailto:support@locallybd.com"><b>support@locallybd.com</b></a></p>`,en:`<h1>Privacy Policy &amp; Terms of Use</h1>
 <p class="mut">App: Locally · Last updated: 18 December 2026</p>
 
 <h2>What information we keep</h2>
@@ -105,4 +105,4 @@ const e={bn:`<h1>গোপনীয়তা নীতি ও ব্যবহা
 <p>This app is not for children under 13.</p>
 
 <h2>Contact</h2>
-<p>For any question or complaint, email: <a href="mailto:amarupazila-help@googlegroups.com"><b>amarupazila-help@googlegroups.com</b></a></p>`};export{e as PRIVACY};
+<p>For any question or complaint, email: <a href="mailto:support@locallybd.com"><b>support@locallybd.com</b></a></p>`};export{e as PRIVACY};

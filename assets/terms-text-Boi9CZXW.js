@@ -1,4 +1,4 @@
-const a="১৩ ডিসেম্বর ২০২৬",o="13 December 2026",e="amarupazila-help@googlegroups.com",t={bn:`<h1>ব্যবহারের শর্তাবলি</h1>
+const a="১৩ ডিসেম্বর ২০২৬",o="13 December 2026",e="support@locallybd.com",t={bn:`<h1>ব্যবহারের শর্তাবলি</h1>
 <p class="mut">অ্যাপ: Locally · কার্যকর: ${a}</p>
 <p>Locally (অ্যাপ ও locallybd.com) ব্যবহার করলে আপনি এই শর্তাবলি আর আমাদের <a href="/privacy.html">গোপনীয়তা নীতি</a> মেনে নিচ্ছেন। না মানলে অ্যাপ ব্যবহার করবেন না।</p>
 
