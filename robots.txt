@@ -1,7 +1,15 @@
-User-agent: meta-externalagent
-Disallow: /svc/
+# শেয়ার করা লিংকের প্রিভিউ
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Discordbot
+Allow: /
 
 User-agent: *
+Disallow: /svc/
 Allow: /
 
 Sitemap: https://locallybd.com/sitemap.xml
