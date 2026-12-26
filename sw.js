@@ -9,12 +9,18 @@ const LIMIT = 1024 * 1024 * 1024;
 // শুরুতেই অ্যাপের মূল পাতা আর "ইন্টারনেট নেই" পাতা জমা রাখা, যাতে কখনো খালি ভুলের পাতা (net::ERR_FAILED) না আসে
 // নতুন ভার্সন আগে থেকে নামিয়ে রাখা: মূল পাতা + তার সব কোড/ডিজাইনের ফাইল। সব নামলে তবেই মূল পাতা বদলায়,
 // যাতে অর্ধেক নামা ভার্সন কখনো খোলে না। পরের বার অ্যাপ খুললে সাথে সাথে নতুনটা।
-async function prefetchShell() {
+// lazy (দ্বিতীয় অংশ: শেয়ার, Clips, শিট) নামও index.html-এর au-parts-এ: আগে মূল অংশ, তারপর এটা, তারপর পাতা বদল।
+// প্রথমবার (ফোনে কোনো ভার্সন নেই) এটার অপেক্ষা নয়, অ্যাপ নিজেই একটু পরে আনে। একসাথে দুবার ডাকলে কাজ একটাই।
+let preP = null;
+const prefetchShell = () => (preP ||= prefetchNow().finally(() => { preP = null; }));
+async function prefetchNow() {
   const res = await fetch('./', { cache: 'no-store' }); if (!res.ok) throw new Error('shell');
   const html = await res.clone().text(), a = await caches.open(ASSETS);
   const urls = [...new Set([...html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map(m => new URL(m[1], self.location.href).href))];
   await Promise.all(urls.map(async u => { if (await a.match(u)) return; const r = await fetch(u); if (!r.ok) throw new Error('asset'); await a.put(u, r); }));
-  const c = await caches.open(SHELL); await c.put('./', res);
+  const c = await caches.open(SHELL), parts = (html.match(/name="au-parts" content="([^"]+)"/)?.[1] || '').split(' ').filter(Boolean);
+  if (parts.length && await c.match('./')) for (const p of parts) { const u = new URL(p, self.location.href).href; if (await a.match(u)) continue; const r = await fetch(u); if (!r.ok) throw new Error('part'); await a.put(u, r); }
+  await c.put('./', res);
   trim(a);
 }
 self.addEventListener('install', e => e.waitUntil((async () => {
