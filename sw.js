@@ -57,13 +57,14 @@ const imgKey = url => { if (!/\/object\/sign\//.test(url.pathname)) return url.h
 let imgPuts = 0;
 async function imgFetch(url, req) {
   const cache = await caches.open(IMGS), key = imgKey(url), hit = await cache.match(key);
-  if (hit) return hit;
+  // opaque = ভেতরে কী আছে জানা যায় না। আগে সার্ভার বন্ধ থাকার (429) উত্তরও এভাবে ছবি ভেবে জমা থাকত, সার্ভার ফিরলেও ভাঙা আসত। তাই সেগুলো আবার আনা
+  if (hit && hit.type !== 'opaque') return hit;
   try {
     // CORS দিয়ে আনা (আকার ঠিকমতো গোনা যায়); না হলে সাধারণভাবে
     let res; try { res = await fetch(url.href, { mode: 'cors', credentials: 'omit' }); } catch { res = await fetch(req); }
-    if (res.ok || res.type === 'opaque') cache.put(key, res.clone()).then(() => { if (++imgPuts % 40 === 0) imgTrim(); }).catch(() => imgTrim(true));
+    if (res.ok) cache.put(key, res.clone()).then(() => { if (++imgPuts % 40 === 0) imgTrim(); }).catch(() => imgTrim(true));
     return res;
-  } catch { return Response.error(); }
+  } catch { return hit || Response.error(); }
 }
 async function imgTrim(force) {
   const cache = await caches.open(IMGS), keys = await cache.keys();
