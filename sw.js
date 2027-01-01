@@ -75,19 +75,19 @@ async function imgTrim(force) {
 }
 // অ্যাপ বলে: এই ছবিগুলো আগে থেকে নামিয়ে রাখো (শুধু ওয়াই-ফাইতে পাঠায়)
 let warming = false;
-async function imgWarm(urls) {
+async function imgWarm(urls, alt = {}) {
   if (warming) return; warming = true;
   try {
     const cache = await caches.open(IMGS), list = urls.slice(0, 400);
     for (let i = 0; i < list.length; i += 3) {
       const est = await navigator.storage?.estimate?.().catch(() => null); if (est && est.usage > LIMIT * 0.9) break;
       await Promise.all(list.slice(i, i + 3).map(async u => {
-        try { const url = new URL(u); if (await cache.match(imgKey(url))) return; const r = await fetch(url.href, { mode: 'cors', credentials: 'omit' }); if (r.ok) await cache.put(imgKey(url), r); } catch { /* পরে */ }
+        try { const url = new URL(u); if (await cache.match(imgKey(url))) return; const b = alt[u]; if (b && await cache.match(b)) return; const r = await fetch(url.href, { mode: 'cors', credentials: 'omit' }); if (r.ok) return void await cache.put(imgKey(url), r); if (b) { const r2 = await fetch(b, { mode: 'cors', credentials: 'omit' }); if (r2.ok) await cache.put(b, r2); } } catch { /* পরে */ }
       }));
     }
   } finally { warming = false; }
 }
-self.addEventListener('message', e => { if (e.data?.type === 'warm' && Array.isArray(e.data.urls)) e.waitUntil(imgWarm(e.data.urls)); });
+self.addEventListener('message', e => { if (e.data?.type === 'warm' && Array.isArray(e.data.urls)) e.waitUntil(imgWarm(e.data.urls, e.data.alt || {})); });
 
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
