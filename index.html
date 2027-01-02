@@ -24,13 +24,13 @@
   <script>try{var bm=/(?:^|; )au_back=(\d+)/.exec(document.cookie);if(bm){document.cookie='au_back=; Max-Age=0; path=/';var bl=localStorage,bt=Date.now(),bn=JSON.parse(bl.getItem('au_navk')||'null');if(bt-bm[1]<12e4&&bn&&bn.v&&bt-(bn.at||0)<216e5&&bt-(+bl.getItem('au_osb')||0)>6e4&&!location.hash){bl.setItem('au_osb',String(bt));window.__osBack=bn;if(bn.gate)sessionStorage.setItem('au_gate','1');if(bn.v!=='home')sessionStorage.setItem('au_nav',JSON.stringify(bn))}}}catch(e){}</script>
   <script>try{var L=localStorage,a=false;for(var i=0;i<L.length;i++){var k=L.key(i);if(/^sb-.+-auth-token$/.test(k)){a=true}else if(k==='au_demo7_me'){var v=L.getItem(k);if(v&&v!=='null'&&v!=='""')a=true}}if(!a&&!sessionStorage.getItem('au_gate')&&!/^#(post|page|u|join|svc)-/.test(location.hash)){document.documentElement.classList.add('gate-pre');setTimeout(function(){document.documentElement.classList.remove('gate-pre')},8000)}}catch(e){}</script>
   <style>html.gate-pre body>*:not(#gate):not(#lc-splash){visibility:hidden!important}html.gate-pre body{overflow:hidden}</style>
-  <script type="module" crossorigin src="./assets/index-zWa-L6D_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CUpz3-Ni.css">
-<meta name="au-parts" content="./assets/lazy-hkw75zjD.js">
+  <script type="module" crossorigin src="./assets/index-D69ZU4am.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BAH6KocG.css">
+<meta name="au-parts" content="./assets/lazy-C-tU6Mqp.js">
 </head>
 <body>
 <noscript><a href="/bd/">বাংলাদেশের সব উপজেলার সেবা ডিরেক্টরি: থানা, ফায়ার সার্ভিস, ইউনিয়ন পরিষদের নম্বর</a></noscript>
-<!-- Locally: খোলার পর্দা (১ জানু ২০২৭, ভাঁজ করা L; উৎস src/logo.js)। দিনের প্রথমবার: ফিতা → ভাঁজ খুলে L → পাশে ocally → স্লোগান → গুটিয়ে L → (অ্যাপ তৈরি না হলে ভাঁজ বেয়ে আলো) → L উড়ে উপরের বারে, তারপর পাশ থেকে নাম।
+<!-- Locally: খোলার পর্দা (১ জানু ২০২৭, ভাঁজ করা L; উৎস src/logo.js)। দিনের প্রথমবার: ফিতা → ভাঁজ খুলে L → পাশে ocally → স্লোগান → গুটিয়ে L → (অ্যাপ তৈরি না হলে L আলোয় ভরে) → L উড়ে উপরের বারে, তারপর পাশ থেকে নাম।
      বাকি সময় (QK): L মাঝখানে, উড়ে বসে, নাম। নতুন APK-তে (১২২+) নেটিভ পর্দাতেও একই L একই মাপ ও জায়গায় (au_splash_pin.xml), তাই বদল চোখে পড়ে না।
      মাপ: L একা ৫৪×৭২ (ঘর ৩০×৪০ এর ১.৮ গুণ), নামসহ ১.২৫ গুণ। এগুলো বদলালে src/logo.js-এর SPLASH_K-ও, তারপর tools/brand/build.mjs; মেলানো tools/aud_logo.cjs। চাপ দিলে সাথে সাথে বন্ধ। -->
 <div id="lc-splash" class="lc-solo lc-nt lc-still" aria-hidden="true">
@@ -54,15 +54,16 @@
 @keyframes lcRise{from{transform:scaleY(0)}to{transform:none}}
 @keyframes lcFold{from{transform:rotate(45deg) scaleX(-1) rotate(-45deg);opacity:0}1%{opacity:1}to{transform:rotate(45deg) scaleX(1) rotate(-45deg)}}
 @keyframes lcWave{0%,100%{transform:rotate(45deg) scaleX(1) rotate(-45deg)}45%{transform:rotate(45deg) scaleX(-1) rotate(-45deg)}}
-#lc-splash .lc-g{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.24 3;stroke-dashoffset:.3;opacity:0}
-#lc-splash.lc-beat .lc-g{animation:lcRun 1.1s cubic-bezier(.45,0,.55,1) infinite}
-@keyframes lcRun{0%{stroke-dashoffset:.24;opacity:0}14%{opacity:.92}84%{opacity:.92}100%{stroke-dashoffset:-1;opacity:0}}
-#lc-splash.lc-end .lc-g{animation:none}
+/* L ভরা আলো (২ জানু ২০২৭): দুটো দাগ (খাড়া, শোয়ানো) নিজের ঘরে সরে ঢোকে; শুধু transform/opacity, তাই অ্যাপ তৈরির কাজ চললেও মসৃণ */
+#lc-splash .lc-g{position:absolute;left:0;top:0;width:30px;height:40px;opacity:0}
+#lc-splash .lc-g i{position:absolute;left:4.25px;top:3.25px;width:4.5px;height:32.5px;overflow:hidden;border-radius:2.25px}
+#lc-splash .lc-g i+i{top:31.25px;width:23px;height:4.5px}
+#lc-splash .lc-g b{display:block;width:100%;height:100%;background:#fff;border-radius:2.25px}
 /* lc-still: প্রথম ছবিতেই ঠিক মাপ; নাম বের হওয়ার আগে কোনো transition নয় */
 #lc-splash.lc-still *{transition:none!important}
 @media(prefers-reduced-motion:reduce){#lc-splash *{animation:none!important;transition:none!important}}
 </style>
-<div class="lc-o"><div class="lc-m"><svg viewBox="0 0 30 40"><g class="lc-n"><use href="#lg-o"/></g></svg><svg id="lc-box" viewBox="0 0 30 40"><path class="lc-f" d="M13 27H23.5a6.5 6.5 0 0 1 0 13H4a4 4 0 0 1-2.8-1.2L1.6 37.6 12.2 27z"/><path class="lc-s" d="M0 6.5a6.5 6.5 0 0 1 13 0V27L1.2 38.8A4 4 0 0 1 0 36z"/><path class="lc-g" pathLength="1" d="M6.5 5.5V33.5H25"/></svg></div>
+<div class="lc-o"><div class="lc-m"><svg viewBox="0 0 30 40"><g class="lc-n"><use href="#lg-o"/></g></svg><svg id="lc-box" viewBox="0 0 30 40"><path class="lc-f" d="M13 27H23.5a6.5 6.5 0 0 1 0 13H4a4 4 0 0 1-2.8-1.2L1.6 37.6 12.2 27z"/><path class="lc-s" d="M0 6.5a6.5 6.5 0 0 1 13 0V27L1.2 38.8A4 4 0 0 1 0 36z"/></svg><div class="lc-g"><i><b></b></i><i><b></b></i></div></div>
 <div class="lc-t" id="lc-tag" translate="no">পাশের মানুষ, কাছের সেবা</div></div>
 </div>
 <script>(function(){
@@ -96,7 +97,8 @@ function finish(fast){
   if(ok)ok=b.width>0&&b.top>=-2&&b.bottom<=innerHeight&&getComputedStyle(tgt).visibility!=='hidden';
   if(!ok)return out();
   var a=box.getBoundingClientRect(),fly=document.createElement('div'),cs=getComputedStyle(el);
-  fly.innerHTML='<svg viewBox="0 0 30 40" width="100%" height="100%" style="display:block;overflow:visible"><path fill="'+cs.getPropertyValue('--lf')+'" d="M13 27H23.5a6.5 6.5 0 0 1 0 13H4a4 4 0 0 1-2.8-1.2L1.6 37.6 12.2 27z"/><path fill="'+cs.getPropertyValue('--ls')+'" d="M0 6.5a6.5 6.5 0 0 1 13 0V27L1.2 38.8A4 4 0 0 1 0 36z"/></svg>';
+  fly.innerHTML='<svg viewBox="0 0 30 40" width="100%" height="100%" style="display:block;overflow:visible"><path fill="'+cs.getPropertyValue('--lf')+'" d="M13 27H23.5a6.5 6.5 0 0 1 0 13H4a4 4 0 0 1-2.8-1.2L1.6 37.6 12.2 27z"/><path fill="'+cs.getPropertyValue('--ls')+'" d="M0 6.5a6.5 6.5 0 0 1 13 0V27L1.2 38.8A4 4 0 0 1 0 36z"/></svg>'+(full?'<svg viewBox="0 0 30 40" width="100%" height="100%" style="position:absolute;left:0;top:0;overflow:visible;opacity:0"><path fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M6.5 5.5V33.5H25"/></svg>':'');
+  if(full)fly.lastChild.animate([{opacity:.92},{opacity:0}],{duration:300,easing:'ease-in'});   // ভরা আলো উড়তে উড়তে মিলায়
   fly.style.cssText='position:fixed;z-index:2147483001;pointer-events:none;will-change:transform;transform-origin:0 0;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px';
   document.body.appendChild(fly);box.style.visibility='hidden';tgt.style.visibility='hidden';el.style.pointerEvents='none';gone();
   el.animate([{opacity:1},{opacity:0}],{duration:300,delay:60,easing:'ease',fill:'forwards'}).onfinish=function(){if(el.parentNode)el.parentNode.removeChild(el)};
@@ -110,21 +112,43 @@ function finish(fast){
 }
 function hide(ms){if(nat)requestAnimationFrame(function(){requestAnimationFrame(function(){place();try{Capacitor.Plugins.SplashScreen.hide({fadeOutDuration:ms})}catch(e){}})})}
 el.addEventListener('click',function(){finish(true)});
-var t0=Date.now(),ready=false,MAX=6500,g=$('.lc-g'),beat=false;
+var t0=Date.now(),ready=false,MAX=6500,g=$('.lc-g'),gb=g.querySelectorAll('b'),beat=false,full=false,g0=0,VL=28/46.5,AN=[];
 function solo(){cl('add','lc-solo','lc-nt')}
-function beatOn(){if(!done&&!rm&&!beat){beat=true;cl('add','lc-beat')}}
-// আলো দৌড়ালে আলোটা মিলিয়ে সাথে সাথে ওড়ে (পুরো দৌড়ের অপেক্ষা নয়)
-function leave(){if(done)return;if(wt())return setTimeout(leave,40);if(!beat)return finish(false);
- var f=false;function go(){if(f)return;f=true;cl('add','lc-end');finish(false)}try{g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:150,fill:'forwards'})}catch(e){}setTimeout(go,160)}
-setTimeout(function(){if(!done){cl('add','lc-end');finish(false)}},MAX);
+// আলো কতটা ভরেছে (০-১), শুরু থেকে t ms পরে: আগে দ্রুত, শেষে ধীরে, তৈরি না হওয়া পর্যন্ত পুরো ভরে না।
+// নেটিভ খোলার পর্দায় (au_splash_run.xml) হুবহু এই সূত্র; বদলালে tools/brand/build.mjs-এর fillP-ও
+function P(t){return t<=0?0:.86*(1-Math.exp(-t/800))+.1*(1-Math.exp(-t/5000))}
+// fn(t) অনুযায়ী দুই দাগ চালানো: D ms ধরে
+function fill(fn,D){
+ var i,a=0,b=D,v=[],h=[],N=36;AN.forEach(function(x){x.cancel()});
+ if(fn(0)>=VL)b=0;else if(fn(D)>VL)for(i=0;i<30;i++){var m=(a+b)/2;if(fn(m)<VL)a=m;else b=m}
+ var A=function(q){return'translateY('+(-28*(1-Math.min(1,q/VL))).toFixed(3)+'px)'},B=function(q){return'translateX('+(-18.5*(1-Math.max(0,(q-VL)/(1-VL)))).toFixed(3)+'px)'};
+ for(i=0;i<=N;i++)v.push({offset:i/N*b/D,transform:A(fn(i/N*b))});v.push({offset:1,transform:A(fn(D))});
+ if(b>0)h.push({offset:0,opacity:0,transform:B(0)},{offset:b/D,opacity:0,transform:B(0)});
+ if(b<D)for(i=0;i<=N;i++)h.push({offset:Math.min(1,(b+(D-b)*i/N)/D),opacity:1,transform:B(fn(b+(D-b)*i/N))});
+ AN=[gb[0].animate(v,{duration:D,fill:'both'}),gb[1].animate(h,{duration:D,fill:'both'})]
+}
+// আলো ভরা শুরু; e = এর মধ্যে নেটিভ পর্দায় কত ms ভরেছে
+function beatOn(e){if(done||rm||full||!g.animate)return;e=e>0?e:0;beat=true;g0=Date.now()-e;
+ try{fill(function(t){return P(e+t)},9000);AN.push(g.animate([{opacity:.92*Math.min(1,e/160)},{opacity:.92}],{duration:Math.max(1,160-e),fill:'both'}))}catch(x){beat=false}}
+// বাকিটুকু দ্রুত ভরে শেষ (কখনো মাঝপথে কাটে না), তারপর fn
+function top1(fn){if(full)return;full=true;var p=P(Date.now()-g0),D=Math.round(170+(1-p)*130);
+ try{fill(function(t){var x=Math.min(1,t/D);return p+(1-p)*(1-Math.pow(1-x,2.2))},D);AN.push(g.animate([{opacity:.92},{opacity:.92}],{duration:1,fill:'both'}))}catch(x){}setTimeout(fn,D+30)}
+// অ্যাপ তৈরি: আলো পুরো ভরিয়ে ওড়া
+function leave(){if(done||full)return;if(wt())return setTimeout(leave,40);if(!beat)return finish(false);top1(function(){finish(false)})}
+// নেটিভ পর্দায় আলো কতক্ষণ ধরে ভরছে (APK ১২৪ থেকে; না জানলে -১); সরার মুহূর্তে MainActivity ঠিক মানটা __lcAt দিয়ে দেয়
+function nt(){try{return window.AuSplash&&AuSplash.t?+AuSplash.t():-1}catch(e){return -1}}
+window.__lcAt=function(ms){if(QK&&beat&&!full&&!done)beatOn(ms)};
+setTimeout(function(){if(!done)leave()},MAX);
 setTimeout(function(){if(el.parentNode){done=true;out()}},MAX+2500);
-// কেটে আবার ঢুকলে: L সাথে সাথে, অন্তত ০.৪ সে., তারপর ওড়ে; অ্যাপ তৈরি হতে দেরি হলে আলো দৌড়ায়
+// কেটে আবার ঢুকলে: L সাথে সাথে, আলো ভরতে থাকে; অ্যাপ তৈরি হলে (অন্তত ০.৩ সে.) বাকিটা ভরে ওড়ে
 if(QK){var qr=false;requestAnimationFrame(function(){requestAnimationFrame(function(){t0=Date.now()})});
- window.__lcGo=function(){if(qr)return;qr=true;setTimeout(leave,Math.max(0,400-(Date.now()-t0)))};
- setTimeout(function(){if(!qr)beatOn()},500);hide(0);return}
+ window.__lcGo=function(){if(qr)return;qr=true;setTimeout(leave,Math.max(0,300-(Date.now()-t0)))};
+ beatOn(nt());hide(0);return}
 // দিনের প্রথমবার। A = নাম শুরু, B = স্লোগান, C = গুটানো, D = ওড়ার জন্য তৈরি (ন্যূনতম ~৩ সে.; ওড়াসহ ~৩.৫)
 var A=rm?0:NP?1000:760,B=A+(rm?0:380),C=rm?900:B+1250,D=rm?900:C+430;
 if(!rm)cl('add',NP?'lc-wave':'lc-rise');
+// নেটিভ পর্দায় আলো ভরছিল: এখানে ভরে মিলিয়ে যায়, তারপর ভাঁজ নড়ে
+var n0=nt();if(n0>0&&!rm){beatOn(n0);top1(function(){try{g.animate([{opacity:.92},{opacity:0}],{duration:150,fill:'both'})}catch(e){}beat=full=false})}
 setTimeout(function(){if(done)return;cl('remove','lc-still');void el.offsetWidth;cl('remove','lc-solo')},A);
 setTimeout(function(){if(!done)cl('remove','lc-nt')},B);
 setTimeout(function(){if(!done)solo()},C);
@@ -231,7 +255,7 @@ hide(0);
 
   <!-- সার্চ -->
   <section class="view" id="v-search">
-    <div class="sbar"><button class="back" data-back aria-label="ফিরে যান"><svg class="ic-line" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.4" d="M13 5.5L7 12l6 6.5"/><circle cx="12.6" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="16.3" cy="12" r="1.3" fill="currentColor" stroke="none" opacity=".6"/><circle cx="19.8" cy="12" r="1.15" fill="currentColor" stroke="none" opacity=".3"/></svg></button><label class="sq-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="sq" placeholder="মানুষ, পেইজ, গ্রুপ, পোস্ট বা সেবা খুঁজুন" aria-label="সার্চ" autocomplete="off" enterkeyhint="search"><button type="button" id="sq-mic" class="sq-mic" aria-label="কণ্ঠে খুঁজুন" title="কণ্ঠে খুঁজুন" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" id="sq-x" class="sq-x" aria-label="মুছুন" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label></div>
+    <div class="sbar"><button class="back" data-back aria-label="ফিরে যান"><svg class="ic-line" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke-width="2.4" d="M13 5.5L7 12l6 6.5"/><circle cx="12.6" cy="12" r="1.45" fill="currentColor" stroke="none"/><circle cx="16.3" cy="12" r="1.3" fill="currentColor" stroke="none" opacity=".6"/><circle cx="19.8" cy="12" r="1.15" fill="currentColor" stroke="none" opacity=".3"/></svg></button><label class="sq-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="sq" placeholder="Locally-তে খুঁজুন" aria-label="সার্চ" autocomplete="off" enterkeyhint="search"><button type="button" id="sq-mic" class="sq-mic" aria-label="কণ্ঠে খুঁজুন" title="কণ্ঠে খুঁজুন" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="button" id="sq-x" class="sq-x" aria-label="মুছুন" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label></div>
     <div id="sres"></div>
   </section>
 
