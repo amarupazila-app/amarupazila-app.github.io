@@ -24,13 +24,13 @@
   <script>try{var bm=/(?:^|; )au_back=(\d+)/.exec(document.cookie);if(bm){document.cookie='au_back=; Max-Age=0; path=/';var bl=localStorage,bt=Date.now(),bn=JSON.parse(bl.getItem('au_navk')||'null');if(bt-bm[1]<12e4&&bn&&bn.v&&bt-(bn.at||0)<216e5&&bt-(+bl.getItem('au_osb')||0)>6e4&&!location.hash){bl.setItem('au_osb',String(bt));window.__osBack=bn;if(bn.gate)sessionStorage.setItem('au_gate','1');if(bn.v!=='home')sessionStorage.setItem('au_nav',JSON.stringify(bn))}}}catch(e){}</script>
   <script>try{var L=localStorage,a=false;for(var i=0;i<L.length;i++){var k=L.key(i);if(/^sb-.+-auth-token$/.test(k)){a=true}else if(k==='au_demo7_me'){var v=L.getItem(k);if(v&&v!=='null'&&v!=='""')a=true}}if(!a&&!sessionStorage.getItem('au_gate')&&!/^#(post|page|u|join|svc)-/.test(location.hash)){document.documentElement.classList.add('gate-pre');setTimeout(function(){document.documentElement.classList.remove('gate-pre')},8000)}}catch(e){}</script>
   <style>html.gate-pre body>*:not(#gate):not(#lc-splash){visibility:hidden!important}html.gate-pre body{overflow:hidden}</style>
-  <script type="module" crossorigin src="./assets/index-6w2bE-Nf.js"></script>
+  <script type="module" crossorigin src="./assets/index-PhNVLBvQ.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-B8yuToI-.css">
-<meta name="au-parts" content="./assets/lazy-Dy1LAWly.js">
+<meta name="au-parts" content="./assets/lazy-C0I-2pjT.js">
 </head>
 <body>
 <noscript><a href="/bd/">বাংলাদেশের সব উপজেলার সেবা ডিরেক্টরি: থানা, ফায়ার সার্ভিস, ইউনিয়ন পরিষদের নম্বর</a></noscript>
-<!-- Locally: খোলার পর্দা (১ জানু ২০২৭, ভাঁজ করা L; উৎস src/logo.js)। দিনের প্রথমবার: ফিতা → ভাঁজ খুলে L → পাশে ocally → স্লোগান → গুটিয়ে L → (অ্যাপ তৈরি না হলে L আলোয় ভরে) → L উড়ে উপরের বারে, তারপর পাশ থেকে নাম।
+<!-- Locally: খোলার পর্দা (১ জানু ২০২৭, ভাঁজ করা L; উৎস src/logo.js)। দিনের প্রথমবার: ফিতা → ভাঁজ খুলে L → পাশে ocally → স্লোগান → গুটিয়ে L → (অ্যাপ তৈরি না হলে L বেয়ে আলো দৌড়ায়) → L উড়ে উপরের বারে, তারপর পাশ থেকে নাম।
      বাকি সময় (QK): L মাঝখানে, উড়ে বসে, নাম। নতুন APK-তে (১২২+) নেটিভ পর্দাতেও একই L একই মাপ ও জায়গায় (au_splash_pin.xml), তাই বদল চোখে পড়ে না।
      মাপ: L একা ৫৪×৭২ (ঘর ৩০×৪০ এর ১.৮ গুণ), নামসহ ১.২৫ গুণ। এগুলো বদলালে src/logo.js-এর SPLASH_K-ও, তারপর tools/brand/build.mjs; মেলানো tools/aud_logo.cjs। চাপ দিলে সাথে সাথে বন্ধ। -->
 <div id="lc-splash" class="lc-solo lc-nt lc-still" aria-hidden="true">
@@ -54,11 +54,12 @@
 @keyframes lcRise{from{transform:scaleY(0)}to{transform:none}}
 @keyframes lcFold{from{transform:rotate(45deg) scaleX(-1) rotate(-45deg);opacity:0}1%{opacity:1}to{transform:rotate(45deg) scaleX(1) rotate(-45deg)}}
 @keyframes lcWave{0%,100%{transform:rotate(45deg) scaleX(1) rotate(-45deg)}45%{transform:rotate(45deg) scaleX(-1) rotate(-45deg)}}
-/* L ভরা আলো (২ জানু ২০২৭): দুটো দাগ (খাড়া, শোয়ানো) নিজের ঘরে সরে ঢোকে; শুধু transform/opacity, তাই অ্যাপ তৈরির কাজ চললেও মসৃণ */
+/* দৌড়ানো আলো (২ জানু ২০২৭): দুটো দাগ (খাড়া, শোয়ানো) নিজের ঘরের ভেতর দিয়ে যায়; শুধু transform/opacity, তাই অ্যাপ তৈরির কাজ চললেও মসৃণ */
 #lc-splash .lc-g{position:absolute;left:0;top:0;width:30px;height:40px;opacity:0}
 #lc-splash .lc-g i{position:absolute;left:4.25px;top:3.25px;width:4.5px;height:32.5px;overflow:hidden;border-radius:2.25px}
 #lc-splash .lc-g i+i{top:31.25px;width:23px;height:4.5px}
-#lc-splash .lc-g b{display:block;width:100%;height:100%;background:#fff;border-radius:2.25px}
+#lc-splash .lc-g b{display:block;width:100%;height:19.5px;background:#fff;border-radius:2.25px}
+#lc-splash .lc-g i+i b{width:19.5px;height:100%}
 /* lc-still: প্রথম ছবিতেই ঠিক মাপ; নাম বের হওয়ার আগে কোনো transition নয় */
 #lc-splash.lc-still *{transition:none!important}
 @media(prefers-reduced-motion:reduce){#lc-splash *{animation:none!important;transition:none!important}}
@@ -86,8 +87,9 @@ function place(){if(done)return;var d=0;try{if(nat&&/Android/.test(navigator.use
 // English-এ অনুবাদ শেষ না হওয়া পর্যন্ত পেছনের পাতা লুকানো: ততক্ষণ L থাকে, তারপর ওড়ে
 function wt(){return document.documentElement.classList.contains('i18n-wait')}
 var done=false;place();addEventListener('resize',place);
-function gone(){el.classList.add('lc-out');try{dispatchEvent(new Event('lcout'))}catch(e){}}
-function out(){gone();el.style.transition='opacity 220ms ease';el.style.opacity='0';el.style.pointerEvents='none';setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},290)}
+// fd = পর্দা কতক্ষণে মিলায়, dl = কত পরে শুরু (ms): উপরের স্ট্যাটাস বারের পট্টিও একই সাথে মিলায় (20-menu, AuNative.bars)
+function gone(fd,dl){el.classList.add('lc-out');try{dispatchEvent(new CustomEvent('lcout',{detail:{fade:fd,delay:dl}}))}catch(e){}}
+function out(){gone(220,0);el.style.transition='opacity 220ms ease';el.style.opacity='0';el.style.pointerEvents='none';setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},290)}
 function finish(fast){
  if(done)return;done=true;
  try{
@@ -97,10 +99,9 @@ function finish(fast){
   if(ok)ok=b.width>0&&b.top>=-2&&b.bottom<=innerHeight&&getComputedStyle(tgt).visibility!=='hidden';
   if(!ok)return out();
   var a=box.getBoundingClientRect(),fly=document.createElement('div'),cs=getComputedStyle(el);
-  fly.innerHTML='<svg viewBox="0 0 30 40" width="100%" height="100%" style="display:block;overflow:visible"><path fill="'+cs.getPropertyValue('--lf')+'" d="M13 27H23.5a6.5 6.5 0 0 1 0 13H4a4 4 0 0 1-2.8-1.2L1.6 37.6 12.2 27z"/><path fill="'+cs.getPropertyValue('--ls')+'" d="M0 6.5a6.5 6.5 0 0 1 13 0V27L1.2 38.8A4 4 0 0 1 0 36z"/></svg>'+(full?'<svg viewBox="0 0 30 40" width="100%" height="100%" style="position:absolute;left:0;top:0;overflow:visible;opacity:0"><path fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="M6.5 5.5V33.5H25"/></svg>':'');
-  if(full)fly.lastChild.animate([{opacity:.92},{opacity:0}],{duration:300,easing:'ease-in'});   // ভরা আলো উড়তে উড়তে মিলায়
+  fly.innerHTML='<svg viewBox="0 0 30 40" width="100%" height="100%" style="display:block;overflow:visible"><path fill="'+cs.getPropertyValue('--lf')+'" d="M13 27H23.5a6.5 6.5 0 0 1 0 13H4a4 4 0 0 1-2.8-1.2L1.6 37.6 12.2 27z"/><path fill="'+cs.getPropertyValue('--ls')+'" d="M0 6.5a6.5 6.5 0 0 1 13 0V27L1.2 38.8A4 4 0 0 1 0 36z"/></svg>';
   fly.style.cssText='position:fixed;z-index:2147483001;pointer-events:none;will-change:transform;transform-origin:0 0;left:'+a.left+'px;top:'+a.top+'px;width:'+a.width+'px;height:'+a.height+'px';
-  document.body.appendChild(fly);box.style.visibility='hidden';tgt.style.visibility='hidden';el.style.pointerEvents='none';gone();
+  document.body.appendChild(fly);box.style.visibility='hidden';tgt.style.visibility='hidden';el.style.pointerEvents='none';gone(300,60);
   el.animate([{opacity:1},{opacity:0}],{duration:300,delay:60,easing:'ease',fill:'forwards'}).onfinish=function(){if(el.parentNode)el.parentNode.removeChild(el)};
   var dx=b.left-a.left,dy=b.top-a.top,k=b.width/a.width,N=24,fr=[];
   for(var i=0;i<=N;i++){var t=i/N,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -112,43 +113,44 @@ function finish(fast){
 }
 function hide(ms){if(nat)requestAnimationFrame(function(){requestAnimationFrame(function(){place();try{Capacitor.Plugins.SplashScreen.hide({fadeOutDuration:ms})}catch(e){}})})}
 el.addEventListener('click',function(){finish(true)});
-var t0=Date.now(),ready=false,MAX=6500,g=$('.lc-g'),gb=g.querySelectorAll('b'),beat=false,full=false,g0=0,VL=28/46.5,AN=[];
+var t0=Date.now(),ready=false,MAX=6500,g=$('.lc-g'),gb=g.querySelectorAll('b'),beat=false,full=false,g0=0,AN=[];
 function solo(){cl('add','lc-solo','lc-nt')}
-// আলো কতটা ভরেছে (০-১), শুরু থেকে t ms পরে: আগে দ্রুত, শেষে ধীরে, তৈরি না হওয়া পর্যন্ত পুরো ভরে না।
-// নেটিভ খোলার পর্দায় (au_splash_run.xml) হুবহু এই সূত্র; বদলালে tools/brand/build.mjs-এর fillP-ও
-function P(t){return t<=0?0:.86*(1-Math.exp(-t/800))+.1*(1-Math.exp(-t/5000))}
-// fn(t) অনুযায়ী দুই দাগ চালানো: D ms ধরে
-function fill(fn,D){
- var i,a=0,b=D,v=[],h=[],N=36;AN.forEach(function(x){x.cancel()});
- if(fn(0)>=VL)b=0;else if(fn(D)>VL)for(i=0;i<30;i++){var m=(a+b)/2;if(fn(m)<VL)a=m;else b=m}
- var A=function(q){return'translateY('+(-28*(1-Math.min(1,q/VL))).toFixed(3)+'px)'},B=function(q){return'translateX('+(-18.5*(1-Math.max(0,(q-VL)/(1-VL)))).toFixed(3)+'px)'};
- for(i=0;i<=N;i++)v.push({offset:i/N*b/D,transform:A(fn(i/N*b))});v.push({offset:1,transform:A(fn(D))});
- if(b>0)h.push({offset:0,opacity:0,transform:B(0)},{offset:b/D,opacity:0,transform:B(0)});
- if(b<D)for(i=0;i<=N;i++)h.push({offset:Math.min(1,(b+(D-b)*i/N)/D),opacity:1,transform:B(fn(b+(D-b)*i/N))});
- AN=[gb[0].animate(v,{duration:D,fill:'both'}),gb[1].animate(h,{duration:D,fill:'both'})]
-}
-// আলো ভরা শুরু; e = এর মধ্যে নেটিভ পর্দায় কত ms ভরেছে
+// আলো: ১৫ লম্বা দাগ সমান গতিতে L বেয়ে (খাড়া ২৮ + শোয়ানো ১৮.৫) যায়, এক পাক PER ms, অ্যাপ তৈরি না হওয়া পর্যন্ত ঘোরে; কখনো ধীর হয় না।
+// নেটিভ খোলার পর্দায় (au_splash_run.xml) হুবহু একই চলন; বদলালে tools/brand/build.mjs-এর PER/SEG-ও
+var PER=800,SEG=15,LEN=46.5,ALL=LEN+SEG;
+function play(o){
+ AN.forEach(function(x){x.cancel()});var a=(28+SEG)/ALL,b=28/ALL;
+ AN=[gb[0].animate([{transform:'translateY('+(-SEG)+'px)'},{transform:'translateY('+LEN+'px)'}],o),gb[0].animate([{opacity:1},{opacity:1,offset:a},{opacity:0,offset:a},{opacity:0}],o),
+  gb[1].animate([{transform:'translateX('+(-28-SEG)+'px)'},{transform:'translateX('+(LEN-28)+'px)'}],o),gb[1].animate([{opacity:0},{opacity:0,offset:b},{opacity:1,offset:b},{opacity:1}],o),
+  g.animate([{opacity:0},{opacity:.92,offset:.08},{opacity:.92,offset:.92},{opacity:0}],o)]}
+// আলো শুরু; e = এর মধ্যে নেটিভ পর্দায় কত ms ধরে দৌড়াচ্ছে
 function beatOn(e){if(done||rm||full||!g.animate)return;e=e>0?e:0;beat=true;g0=Date.now()-e;
- try{fill(function(t){return P(e+t)},9000);AN.push(g.animate([{opacity:.92*Math.min(1,e/160)},{opacity:.92}],{duration:Math.max(1,160-e),fill:'both'}))}catch(x){beat=false}}
-// বাকিটুকু দ্রুত ভরে শেষ (কখনো মাঝপথে কাটে না), তারপর fn
-function top1(fn){if(full)return;full=true;var p=P(Date.now()-g0),D=Math.round(170+(1-p)*130);
- try{fill(function(t){var x=Math.min(1,t/D);return p+(1-p)*(1-Math.pow(1-x,2.2))},D);AN.push(g.animate([{opacity:.92},{opacity:.92}],{duration:1,fill:'both'}))}catch(x){}setTimeout(fn,D+30)}
-// অ্যাপ তৈরি: আলো পুরো ভরিয়ে ওড়া
-function leave(){if(done||full)return;if(wt())return setTimeout(leave,40);if(!beat)return finish(false);top1(function(){finish(false)})}
-// নেটিভ পর্দায় আলো কতক্ষণ ধরে ভরছে (APK ১২৪ থেকে; না জানলে -১); সরার মুহূর্তে MainActivity ঠিক মানটা __lcAt দিয়ে দেয়
+ try{play({duration:PER,iterations:Infinity,iterationStart:e%PER/PER})}catch(x){beat=false}}
+// এই পাকের বাকিটা দ্রুত শেষ মাথায় (কখনো মাঝপথে কাটে না, সর্বোচ্চ ০.২৫ সে.), তারপর fn
+function top1(fn){if(full)return;full=true;var p=(Date.now()-g0)%PER/PER,D=Math.round(Math.max(80,Math.min(250,(1-p)*PER/2)));
+ try{play({duration:D/(1-p),iterations:1-p,iterationStart:p,fill:'both'});AN[4].onfinish=go}catch(x){}setTimeout(go,D+200);   // ভারী কাজে দেরি হলেও আলো সত্যিই পৌঁছালে তবে
+ function go(){if(fn){var f=fn;fn=null;f()}}}
+// অ্যাপ তৈরি: আলো শেষ মাথায় পৌঁছালে ওড়া
+// ওড়ার আগে: পর্দা নামমাত্র স্বচ্ছ (.999), যাতে পেছনের পাতা আগেই আঁকা হয় (ঢাকা থাকলে ফোন আঁকে না, ওড়ার প্রথম ফ্রেমে একসাথে আঁকতে গিয়ে আটকাত);
+// পরপর ৩টা ফ্রেম সময়মতো এলে বা ১৫০ ms পেরোলে শেষ পাক। ততক্ষণ আলো চলতে থাকে
+var lv=false;
+function leave(){if(done||full||lv)return;if(wt())return setTimeout(leave,40);if(!beat)return finish(false);
+ lv=true;el.style.opacity='.999';var a=Date.now(),l=0,n=0,go=function(){if(go){go=null;if(!done)top1(function(){finish(false)})}};
+ requestAnimationFrame(function f(t){if(!go)return;n=l&&t-l<25?n+1:0;l=t;if(n>2||Date.now()-a>150)go();else requestAnimationFrame(f)});setTimeout(function(){if(go)go()},200)}
+// নেটিভ পর্দায় আলো কতক্ষণ ধরে চলছে (APK ১২৪ থেকে; না জানলে -১); সরার মুহূর্তে MainActivity ঠিক মানটা __lcAt দিয়ে দেয়
 function nt(){try{return window.AuSplash&&AuSplash.t?+AuSplash.t():-1}catch(e){return -1}}
 window.__lcAt=function(ms){if(QK&&beat&&!full&&!done)beatOn(ms)};
 setTimeout(function(){if(!done)leave()},MAX);
 setTimeout(function(){if(el.parentNode){done=true;out()}},MAX+2500);
-// কেটে আবার ঢুকলে: L সাথে সাথে, আলো ভরতে থাকে; অ্যাপ তৈরি হলে (অন্তত ০.৩ সে.) বাকিটা ভরে ওড়ে
+// কেটে আবার ঢুকলে: L সাথে সাথে, আলো দৌড়াতে থাকে; অ্যাপ তৈরি হলে (অন্তত ০.৩ সে.) পাক শেষ করে ওড়ে
 if(QK){var qr=false;requestAnimationFrame(function(){requestAnimationFrame(function(){t0=Date.now()})});
  window.__lcGo=function(){if(qr)return;qr=true;setTimeout(leave,Math.max(0,300-(Date.now()-t0)))};
  beatOn(nt());hide(0);return}
 // দিনের প্রথমবার। A = নাম শুরু, B = স্লোগান, C = গুটানো, D = ওড়ার জন্য তৈরি (ন্যূনতম ~৩ সে.; ওড়াসহ ~৩.৫)
 var A=rm?0:NP?1000:760,B=A+(rm?0:380),C=rm?900:B+1250,D=rm?900:C+430;
 if(!rm)cl('add',NP?'lc-wave':'lc-rise');
-// নেটিভ পর্দায় আলো ভরছিল: এখানে ভরে মিলিয়ে যায়, তারপর ভাঁজ নড়ে
-var n0=nt();if(n0>0&&!rm){beatOn(n0);top1(function(){try{g.animate([{opacity:.92},{opacity:0}],{duration:150,fill:'both'})}catch(e){}beat=full=false})}
+// নেটিভ পর্দায় আলো চলছিল: এখানে পাক শেষ করে, তারপর ভাঁজ নড়ে
+var n0=nt();if(n0>0&&!rm){beatOn(n0);top1(function(){beat=full=false})}
 setTimeout(function(){if(done)return;cl('remove','lc-still');void el.offsetWidth;cl('remove','lc-solo')},A);
 setTimeout(function(){if(!done)cl('remove','lc-nt')},B);
 setTimeout(function(){if(!done)solo()},C);
